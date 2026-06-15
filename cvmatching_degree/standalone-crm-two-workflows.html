@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Frontend Mock</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --nav: #0f172a;
+      --nav-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --warn-bg: #fff7ed;
+      --warn-text: #c2410c;
+      --error-bg: #fef2f2;
+      --error-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--nav);
+      color: white;
+      padding: 24px 16px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .nav-label {
+      color: var(--nav-muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .role-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .main {
+      padding: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e0e7ff;
+      color: #312e81;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font: inherit;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field textarea.large {
+      min-height: 260px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .status.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .status.error {
+      background: var(--error-bg);
+      border: 1px solid #fecaca;
+      color: var(--error-text);
+    }
+
+    .status.success {
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--success-text);
+    }
+
+    .upload-box {
+      border: 2px dashed #bfdbfe;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      background: #eff6ff;
+      margin-bottom: 16px;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .file-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-status {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .file-status.pending {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .file-status.extracting,
+    .file-status.matching,
+    .file-status.uploading {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .file-status.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .file-status.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .rank-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .rank-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .rank-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .rank-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .score-pill {
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .keyword {
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .report-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 20px;
+      white-space: pre-wrap;
+    }
+
+    .report-toggle summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 12px;
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .json-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .sidebar-copy {
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .sidebar-copy strong {
+      color: white;
+    }
+
+    @media (max-width: 1200px) {
+      .sub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .file-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">履歷匹配系統</div>
+      <div class="nav-label">Workflow 串接流程</div>
+      <div class="sidebar-copy">
+        <p><strong>Step 1</strong><br />送出需求單號、職缺名稱、處級、部門、AI 篩選關鍵字到 keyword 清洗 workflow。</p>
+        <p><strong>Step 2</strong><br />把上一步輸出的 <code>match_input_package_json</code>，連同上傳履歷一起送到匹配 workflow。</p>
+        <p><strong>Step 3</strong><br />顯示標準化關鍵字與匹配結果，方便直接驗證兩支 Dify workflow 是否正常串接。</p>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="header">
+        <h1>履歷匹配測試介面</h1>
+        <div class="actions">
+          <button class="btn btn-secondary" id="save-btn">儲存設定</button>
+          <button class="btn btn-primary" id="analyze-btn">AI 分析</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <h2>Dify API 設定</h2>
+          <div class="grid">
+            <div class="field">
+              <label for="keywordApiKey">清洗 Keyword Workflow API Key</label>
+              <input id="keywordApiKey" type="password" placeholder="app-..." />
+            </div>
+            <div class="field">
+              <label for="matchApiKey">履歷匹配 Workflow API Key</label>
+              <input id="matchApiKey" type="password" placeholder="app-..." />
+            </div>
+            <div class="field">
+              <label for="workflowRunUrl">Workflow Run URL</label>
+              <input id="workflowRunUrl" value="https://api.dify.ai/v1/workflows/run" />
+            </div>
+            <div class="field">
+              <label for="uploadUrl">File Upload URL</label>
+              <input id="uploadUrl" value="https://api.dify.ai/v1/files/upload" />
+            </div>
+            <div class="field">
+              <label for="difyUser">Dify User</label>
+              <input id="difyUser" value="crm-frontend-user" />
+            </div>
+          </div>
+          <p class="hint">Workflow 1
+            輸入：<code>req_id</code>、<code>division</code>、<code>dept</code>、<code>job_title</code>、<code>keywords_raw</code>
+          </p>
+          <p class="hint">Workflow 2 輸入：<code>cvFile</code>、<code>match_input_package_json</code></p>
+        </section>
+
+        <div class="grid">
+          <section class="card">
+            <h2>需求欄位</h2>
+            <div class="field">
+              <label for="reqId">需求單號</label>
+              <input id="reqId" placeholder="例如：REQ-20260401-001" />
+            </div>
+            <div class="field">
+              <label for="jobTitle">職缺名稱</label>
+              <input id="jobTitle" placeholder="例如：資深資料工程師" />
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="division">處級 (Division)</label>
+                <input id="division" placeholder="例如：數位轉型處" />
+              </div>
+              <div class="field">
+                <label for="dept">部門 (Dept)</label>
+                <input id="dept" placeholder="例如：資料平台部" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="keywordsRaw">AI 篩選關鍵字</label>
+              <textarea id="keywordsRaw"
+                placeholder="輸入自然語句、條列、或混合格式皆可，例如：熟悉 Python、SQL、Airflow、ETL、資料倉儲建模、雲端部署"></textarea>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>履歷檔案</h2>
+            <div class="upload-box">
+              <input id="fileInput" type="file" multiple />
+              <p class="hint">會保留上傳檔案功能。重新整理後若要再送出，仍需重新選檔。</p>
+            </div>
+            <div id="fileList" class="file-list"></div>
+          </section>
+        </div>
+
+        <div id="status" class="status info" hidden></div>
+
+        <section class="card">
+          <h2>Keyword 清洗結果</h2>
+          <div id="cleanedSummary" class="summary-grid" hidden></div>
+          <div class="field">
+            <label>標準化關鍵字</label>
+            <div id="normalizedKeywords" class="keyword-list"></div>
+          </div>
+          <div class="field">
+            <label for="matchPackageJson">match_input_package_json</label>
+            <div id="matchPackageJson" class="json-box"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>匹配結果</h2>
+          <div id="resultSummary" class="summary-grid" hidden></div>
+          <div id="rankList" class="rank-list" hidden></div>
+        </section>
+
+        <details id="rawReportWrap" class="report-box report-toggle" hidden>
+          <summary>查看完整原始回傳</summary>
+          <div id="rawReport"></div>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "standalone-crm-two-workflows-state-v4";
+    const SETTINGS_KEY = "standalone-crm-two-workflows-settings-v4";
+
+    const emptyState = {
+      reqId: "",
+      jobTitle: "",
+      division: "",
+      dept: "",
+      keywordsRaw: "",
+      files: [],
+      cleanedResult: null,
+      matchResults: [],
+      rawWorkflow1: null,
+      rawWorkflow2: []
+    };
+
+    const defaultSettings = {
+      keywordApiKey: "",
+      matchApiKey: "",
+      workflowRunUrl: "https://api.dify.ai/v1/workflows/run",
+      uploadUrl: "https://api.dify.ai/v1/files/upload",
+      difyUser: "crm-frontend-user"
+    };
+
+    let state = loadState();
+    let settings = loadSettings();
+    let liveFiles = [];
+
+    const settingsFields = ["keywordApiKey", "matchApiKey", "workflowRunUrl", "uploadUrl", "difyUser"];
+    const inputFields = ["reqId", "jobTitle", "division", "dept", "keywordsRaw"];
+
+    const fileInput = document.getElementById("fileInput");
+    const fileList = document.getElementById("fileList");
+    const statusBox = document.getElementById("status");
+    const cleanedSummary = document.getElementById("cleanedSummary");
+    const normalizedKeywords = document.getElementById("normalizedKeywords");
+    const matchPackageJson = document.getElementById("matchPackageJson");
+    const resultSummary = document.getElementById("resultSummary");
+    const rankList = document.getElementById("rankList");
+    const rawReportWrap = document.getElementById("rawReportWrap");
+    const rawReport = document.getElementById("rawReport");
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : {};
+        return {
+          ...emptyState,
+          ...parsed,
+          rawWorkflow2: Array.isArray(parsed.rawWorkflow2) ? parsed.rawWorkflow2 : parsed.rawWorkflow2 ? [parsed.rawWorkflow2] : []
+        };
+      } catch {
+        return { ...emptyState };
+      }
+    }
+
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem(SETTINGS_KEY);
+        return saved ? { ...defaultSettings, ...JSON.parse(saved) } : { ...defaultSettings };
+      } catch {
+        return { ...defaultSettings };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+
+    function setStatus(message, type = "info") {
+      if (!message) {
+        statusBox.hidden = true;
+        statusBox.textContent = "";
+        statusBox.className = "status info";
+        return;
+      }
+
+      statusBox.hidden = false;
+      statusBox.textContent = message;
+      statusBox.className = "status " + type;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function toArray(value) {
+      if (Array.isArray(value)) return value;
+      if (!value) return [];
+      return [value];
+    }
+
+    function parseScoreValue(value) {
+      if (typeof value === "number" && Number.isFinite(value)) return value;
+      const match = String(value || "").match(/(\d+(?:\.\d+)?)/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function getSettingsFromForm() {
+      return {
+        keywordApiKey: document.getElementById("keywordApiKey").value.trim(),
+        matchApiKey: document.getElementById("matchApiKey").value.trim(),
+        workflowRunUrl: document.getElementById("workflowRunUrl").value.trim(),
+        uploadUrl: document.getElementById("uploadUrl").value.trim(),
+        difyUser: document.getElementById("difyUser").value.trim()
+      };
+    }
+
+    function getInputFromForm() {
+      return {
+        reqId: document.getElementById("reqId").value.trim(),
+        jobTitle: document.getElementById("jobTitle").value.trim(),
+        division: document.getElementById("division").value.trim(),
+        dept: document.getElementById("dept").value.trim(),
+        keywordsRaw: document.getElementById("keywordsRaw").value.trim()
+      };
+    }
+
+    function renderFiles() {
+      fileList.innerHTML = "";
+
+      if (!state.files.length) {
+        fileList.innerHTML = '<div class="hint">目前尚無檔案</div>';
+        return;
+      }
+
+      state.files.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "file-item";
+
+        const name = document.createElement("span");
+        name.className = "file-name";
+        name.textContent = file.name;
+        item.appendChild(name);
+
+        const badge = document.createElement("span");
+        badge.className = "file-status " + (file.status || "pending");
+        badge.textContent = file.statusText || "待處理";
+        item.appendChild(badge);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "btn";
+        removeBtn.textContent = "移除";
+        removeBtn.onclick = () => {
+          state.files.splice(index, 1);
+          liveFiles.splice(index, 1);
+          saveState();
+          renderFiles();
+        };
+
+        item.appendChild(removeBtn);
+        fileList.appendChild(item);
+      });
+    }
+
+    function normalizeCleanedResult(outputs) {
+      return {
+        job_key: outputs.job_key || "",
+        jd_hash: outputs.jd_hash || "",
+        jd_version: outputs.jd_version || "",
+        normalized_keywords: Array.isArray(outputs.normalized_keywords) ? outputs.normalized_keywords : [],
+        keyword_aliases_flat: Array.isArray(outputs.keyword_aliases_flat) ? outputs.keyword_aliases_flat : [],
+        expanded_keywords: Array.isArray(outputs.expanded_keywords) ? outputs.expanded_keywords : [],
+        match_input_package_json: outputs.match_input_package_json || ""
+      };
+    }
+
+    function normalizeMatchResults(workflowResult) {
+      const outputs = (workflowResult.data && workflowResult.data.outputs) || workflowResult.outputs || {};
+      const matchItems = toArray(outputs.match_result || outputs.ranked_results || outputs.results || []);
+      const profileItems = toArray(outputs.candidate_profile || outputs.candidate_profiles || []);
+
+      if (!matchItems.length) {
+        return [];
+      }
+
+      return matchItems.map((item, index) => {
+        const profile = profileItems[index] && typeof profileItems[index] === "object" ? profileItems[index] : {};
+        const scoreValue = parseScoreValue(item.score_value ?? item.score);
+
+        return {
+          filename: item.filename || `履歷 ${index + 1}`,
+          score_value: scoreValue,
+          score: item.score || `${scoreValue}%`,
+          summary: item.summary || "",
+          matched_keywords: Array.isArray(item.matched_keywords) ? item.matched_keywords : [],
+          missing_keywords: Array.isArray(item.missing_keywords) ? item.missing_keywords : [],
+          semantic_details: Array.isArray(item.semantic_details) ? item.semantic_details : [],
+          text_source: item.text_source || "",
+          candidate_profile: profile
+        };
+      });
+    }
+
+    function renderCleanedResult() {
+      const cleaned = state.cleanedResult;
+
+      if (!cleaned) {
+        cleanedSummary.hidden = true;
+        normalizedKeywords.innerHTML = '<span class="hint">尚未執行 keyword 清洗 workflow</span>';
+        matchPackageJson.textContent = "";
+        return;
+      }
+
+      cleanedSummary.hidden = false;
+      cleanedSummary.innerHTML = `
+        <div class="metric">
+          <div class="metric-label">標準化關鍵字數量</div>
+          <div class="metric-value">${escapeHtml(String(cleaned.normalized_keywords.length))}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">job_key</div>
+          <div class="metric-value">${escapeHtml(cleaned.job_key || "-")}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">jd_version</div>
+          <div class="metric-value">${escapeHtml(cleaned.jd_version || "-")}</div>
+        </div>
+      `;
+
+      normalizedKeywords.innerHTML = cleaned.normalized_keywords.length
+        ? cleaned.normalized_keywords.map(keyword => `<span class="keyword">${escapeHtml(keyword)}</span>`).join("")
+        : '<span class="hint">workflow 沒有回傳 normalized_keywords</span>';
+
+      matchPackageJson.textContent = cleaned.match_input_package_json || "";
+    }
+
+    function renderResults() {
+      const results = [...(state.matchResults || [])].sort((a, b) => (b.score_value || 0) - (a.score_value || 0));
+
+      if (!results.length) {
+        resultSummary.hidden = true;
+        rankList.hidden = true;
+        rawReportWrap.hidden = !state.rawWorkflow1 && !state.rawWorkflow2;
+        rawReport.textContent = buildRawReportText();
+        return;
+      }
+
+      const avgScore = results.reduce((sum, item) => sum + (item.score_value || 0), 0) / results.length;
+
+      resultSummary.hidden = false;
+      resultSummary.innerHTML = `
+        <div class="metric">
+          <div class="metric-label">最佳候選人</div>
+          <div class="metric-value">${escapeHtml(results[0].filename || "-")}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">最高匹配率</div>
+          <div class="metric-value">${escapeHtml(String(results[0].score || "-"))}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">平均匹配率</div>
+          <div class="metric-value">${escapeHtml(avgScore.toFixed(1))}%</div>
+        </div>
+      `;
+
+      rankList.hidden = false;
+      rankList.innerHTML = results.map((item, index) => {
+        const matchedHtml = item.matched_keywords.length
+          ? `<div class="keyword-list">${item.matched_keywords.map(keyword => `<span class="keyword">${escapeHtml(keyword)}</span>`).join("")}</div>`
+          : '<div class="hint">沒有命中的關鍵字</div>';
+
+        const missingHtml = item.missing_keywords.length
+          ? `<div class="keyword-list">${item.missing_keywords.map(keyword => `<span class="keyword">${escapeHtml(keyword)}</span>`).join("")}</div>`
+          : '<div class="hint">沒有缺漏關鍵字</div>';
+
+        const profileHtml = item.candidate_profile && Object.keys(item.candidate_profile).length
+          ? `<div class="json-box">${escapeHtml(JSON.stringify(item.candidate_profile, null, 2))}</div>`
+          : '<div class="hint">workflow 沒有回傳 candidate_profile</div>';
+
+        return `
+          <section class="rank-card">
+            <div class="rank-head">
+              <div>
+                <div class="metric-label">結果 ${index + 1}</div>
+                <div class="rank-title">${escapeHtml(item.filename || "-")}</div>
+              </div>
+              <div class="score-pill">${escapeHtml(item.score || `${item.score_value}%`)}</div>
+            </div>
+            <div class="field">
+              <label>摘要</label>
+              <div>${escapeHtml(item.summary || "無摘要")}</div>
+            </div>
+            <div class="field">
+              <label>命中關鍵字</label>
+              ${matchedHtml}
+            </div>
+            <div class="field">
+              <label>缺漏關鍵字</label>
+              ${missingHtml}
+            </div>
+            <div class="field">
+              <label>來源資訊</label>
+              <div>${escapeHtml(item.text_source || "-")}</div>
+            </div>
+            <div class="field">
+              <label>候選人結構化資料</label>
+              ${profileHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      rawReportWrap.hidden = false;
+      rawReport.textContent = buildRawReportText();
+    }
+
+    function buildRawReportText() {
+      const blocks = [];
+
+      if (state.rawWorkflow1) {
+        blocks.push("=== Workflow 1: 清洗 Keyword ===\n" + JSON.stringify(state.rawWorkflow1, null, 2));
+      }
+
+      if (Array.isArray(state.rawWorkflow2) && state.rawWorkflow2.length) {
+        state.rawWorkflow2.forEach((item, index) => {
+          blocks.push(`=== Workflow 2: 履歷匹配 #${index + 1} ===\n` + JSON.stringify(item, null, 2));
+        });
+      }
+
+      return blocks.join("\n\n");
+    }
+
+    function renderForm() {
+      inputFields.forEach(field => {
+        document.getElementById(field).value = state[field] || "";
+      });
+
+      settingsFields.forEach(field => {
+        document.getElementById(field).value = settings[field] || "";
+      });
+    }
+
+    function render() {
+      renderForm();
+      renderFiles();
+      renderCleanedResult();
+      renderResults();
+    }
+
+    async function uploadFileToDify(file, currentSettings) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("user", currentSettings.difyUser || "crm-frontend-user");
+
+      const response = await fetch(currentSettings.uploadUrl, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + currentSettings.matchApiKey
+        },
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error("Dify 檔案上傳失敗: HTTP " + response.status);
+      }
+
+      const data = await response.json();
+      const uploadFileId = data.id || (data.data && data.data.id);
+      if (!uploadFileId) {
+        throw new Error("Dify 沒有回傳 upload_file_id");
+      }
+
+      return {
+        type: "document",
+        transfer_method: "local_file",
+        upload_file_id: uploadFileId
+      };
+    }
+
+    async function runWorkflow(apiKey, workflowRunUrl, currentSettings, inputs) {
+      const response = await fetch(workflowRunUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + apiKey
+        },
+        body: JSON.stringify({
+          inputs,
+          response_mode: "blocking",
+          user: currentSettings.difyUser || "crm-frontend-user"
+        })
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error("Dify Workflow 請求失敗: HTTP " + response.status + " - " + errorText);
+      }
+
+      return response.json();
+    }
+
+    inputFields.forEach(field => {
+      document.getElementById(field).addEventListener("input", event => {
+        state[field] = event.target.value;
+        saveState();
+      });
+    });
+
+    settingsFields.forEach(field => {
+      document.getElementById(field).addEventListener("input", event => {
+        settings[field] = event.target.value;
+        saveSettings();
+      });
+    });
+
+    fileInput.addEventListener("change", event => {
+      const selectedFiles = Array.from(event.target.files || []);
+      const fileMetas = selectedFiles.map(file => ({
+        name: file.name,
+        status: "pending",
+        statusText: "待處理"
+      }));
+
+      liveFiles = [...liveFiles, ...selectedFiles];
+      state.files = [...state.files, ...fileMetas];
+      saveState();
+      fileInput.value = "";
+      renderFiles();
+    });
+
+    document.getElementById("save-btn").addEventListener("click", () => {
+      state = { ...state, ...getInputFromForm() };
+      settings = getSettingsFromForm();
+      saveState();
+      saveSettings();
+      setStatus("欄位資料與 Dify 設定已儲存到瀏覽器 localStorage。", "success");
+    });
+
+    document.getElementById("analyze-btn").addEventListener("click", async () => {
+      state = {
+        ...state,
+        ...getInputFromForm(),
+        cleanedResult: null,
+        matchResults: [],
+        rawWorkflow1: null,
+        rawWorkflow2: []
+      };
+      settings = getSettingsFromForm();
+      saveState();
+      saveSettings();
+      render();
+
+      if (!settings.keywordApiKey) {
+        setStatus("請先填入清洗 Keyword Workflow API Key。", "error");
+        return;
+      }
+
+      if (!settings.matchApiKey) {
+        setStatus("請先填入履歷匹配 Workflow API Key。", "error");
+        return;
+      }
+
+      if (!state.reqId || !state.jobTitle || !state.division || !state.dept || !state.keywordsRaw) {
+        setStatus("請完整填入需求單號、職缺名稱、處級、部門與 AI 篩選關鍵字。", "error");
+        return;
+      }
+
+      if (!liveFiles.length) {
+        setStatus("請先上傳至少一份履歷檔案。", "error");
+        return;
+      }
+
+      try {
+        setStatus("Step 1/3：正在送出 keyword 清洗 workflow...", "info");
+
+        const workflow1Result = await runWorkflow(
+          settings.keywordApiKey,
+          settings.workflowRunUrl,
+          settings,
+          {
+            req_id: state.reqId,
+            division: state.division,
+            dept: state.dept,
+            job_title: state.jobTitle,
+            keywords_raw: state.keywordsRaw
+          }
+        );
+
+        const workflow1Outputs = (workflow1Result.data && workflow1Result.data.outputs) || workflow1Result.outputs || {};
+        const cleanedResult = normalizeCleanedResult(workflow1Outputs);
+
+        if (!cleanedResult.match_input_package_json) {
+          throw new Error("清洗 keyword workflow 沒有回傳 match_input_package_json");
+        }
+
+        state.cleanedResult = cleanedResult;
+        state.rawWorkflow1 = workflow1Result;
+        saveState();
+        render();
+
+        setStatus("Step 2/3：正在上傳履歷檔案到 Dify...", "info");
+
+        const uploadedFiles = [];
+        for (let i = 0; i < liveFiles.length; i += 1) {
+          state.files[i].status = "uploading";
+          state.files[i].statusText = "上傳中";
+          saveState();
+          renderFiles();
+
+          uploadedFiles.push(await uploadFileToDify(liveFiles[i], settings));
+        }
+
+        for (let i = 0; i < state.files.length; i += 1) {
+          state.files[i].status = "matching";
+          state.files[i].statusText = "分析中";
+        }
+        saveState();
+        renderFiles();
+
+        setStatus("Step 3/3：正在送出履歷匹配 workflow...", "info");
+
+        const matchResults = [];
+        const workflow2Results = [];
+
+        for (let i = 0; i < uploadedFiles.length; i += 1) {
+          state.files[i].status = "matching";
+          state.files[i].statusText = `分析中 ${i + 1}/${uploadedFiles.length}`;
+          saveState();
+          renderFiles();
+
+          const workflow2Result = await runWorkflow(
+            settings.matchApiKey,
+            settings.workflowRunUrl,
+            settings,
+            {
+              cvFile: uploadedFiles[i],
+              match_input_package_json: cleanedResult.match_input_package_json
+            }
+          );
+
+          workflow2Results.push(workflow2Result);
+          matchResults.push(...normalizeMatchResults(workflow2Result));
+
+          state.files[i].status = "success";
+          state.files[i].statusText = "完成";
+          saveState();
+          renderFiles();
+        }
+
+        state.rawWorkflow2 = workflow2Results;
+        state.matchResults = matchResults;
+
+        saveState();
+        render();
+        setStatus(`兩個 workflow 已完成串接測試，共處理 ${uploadedFiles.length} 份履歷。`, "success");
+      } catch (error) {
+        for (let i = 0; i < state.files.length; i += 1) {
+          if (state.files[i].status !== "success") {
+            state.files[i].status = "error";
+            state.files[i].statusText = "失敗";
+          }
+        }
+
+        saveState();
+        render();
+        setStatus("AI 分析失敗: " + error.message, "error");
+      }
+    });
+
+    render();
+  </script>
+</body>
+
+</html>

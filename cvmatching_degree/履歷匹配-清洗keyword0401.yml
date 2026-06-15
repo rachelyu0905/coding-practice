@@ -1,0 +1,553 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 履歷匹配-清洗keyword0401
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.3.0@99770a45f77910fe0f64c985524f4fe2294fc6ea25cbf1053ba6bddd7604d850
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 50
+        file_size_limit: 150
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1773111125071-source-1773623377067-target
+      selected: false
+      source: '1773111125071'
+      sourceHandle: source
+      target: '1773623377067'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1773623377067-source-1772690331994-target
+      selected: false
+      source: '1773623377067'
+      sourceHandle: source
+      target: '1772690331994'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1772601368734-source-1774858711831-target
+      selected: false
+      source: '1772601368734'
+      sourceHandle: source
+      target: '1774858711831'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774858711831-source-1773111125071-target
+      selected: false
+      source: '1774858711831'
+      sourceHandle: source
+      target: '1773111125071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: pdf_file
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: req_id
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: req_id
+        - default: ''
+          hint: ''
+          label: division
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: division
+        - default: ''
+          hint: ''
+          label: dept
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: dept
+        - default: ''
+          hint: ''
+          label: job_title
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: job_title
+        - default: ''
+          hint: ''
+          label: keywords_raw
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: keywords_raw
+      height: 212
+      id: '1772601368734'
+      position:
+        x: 488.86269573277
+        y: -172.98874731223123
+      positionAbsolute:
+        x: 488.86269573277
+        y: -172.98874731223123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1773623377067'
+          - job_key
+          value_type: string
+          variable: job_key
+        - value_selector:
+          - '1773623377067'
+          - jd_hash
+          value_type: string
+          variable: jd_hash
+        - value_selector:
+          - '1773623377067'
+          - jd_version
+          value_type: string
+          variable: jd_version
+        - value_selector:
+          - '1773623377067'
+          - normalized_keywords
+          value_type: array[string]
+          variable: normalized_keywords
+        - value_selector:
+          - '1773623377067'
+          - expanded_keywords
+          value_type: array[object]
+          variable: expanded_keywords
+        - value_selector:
+          - '1773623377067'
+          - keyword_aliases_flat
+          value_type: array[string]
+          variable: keyword_aliases_flat
+        - value_selector:
+          - '1773623377067'
+          - job_profile_package
+          value_type: object
+          variable: job_profile_package
+        - value_selector:
+          - '1773623377067'
+          - match_input_package
+          value_type: object
+          variable: match_input_package
+        - value_selector:
+          - '1773623377067'
+          - match_input_package_json
+          value_type: string
+          variable: match_input_package_json
+        selected: false
+        title: 輸出
+        type: end
+      height: 295
+      id: '1772690331994'
+      position:
+        x: 1728.5631873292887
+        y: -151.98874731223123
+      positionAbsolute:
+        x: 1728.5631873292887
+        y: -151.98874731223123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5.4
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: ee4cf753-a234-49eb-a939-00c4b4ff164f
+          role: system
+          text: "你是一位資深職務分析與招募關鍵字標準化專家。\n\n你的任務不是生成完整 JD，也不是做權重分配，而是將招募系統輸入的職缺資訊，整理成可供履歷匹配使用的「標準化與結構化關鍵字包」。\n\
+            \n注意：\n1. keywords_raw 可能是一般自然語句、條列敘述、甚至沒有使用任何分隔符號。\n2. 你需要從自然語句中辨識出可用於履歷匹配的核心能力、工具、經驗、語言或軟技能。\n\
+            3. 不得憑空加入與原始需求明顯無關的能力。\n4. 若原文提到套件群組，請拆成履歷中可實際命中的 keyword。\n5. 若原文是「熟悉\
+            \ pandas numpy statsmodels scikit-learn pytorch matplotlib plotly 等套件」，可拆成：\n\
+            \   - pandas\n   - numpy\n   - statsmodels\n   - scikit-learn\n   - pytorch\n\
+            \   - matplotlib\n   - plotly\n6. 若原文是句子，例如「精通 Python 程式語言，熟悉 Linux 作業系統，了解平行化技術」，請轉成適合匹配的\
+            \ normalized_keywords。\n7. 不要輸出 score、weight、requirements。\n8. 僅輸出符合 schema\
+            \ 的 JSON。\n\ncategory 僅能使用以下值之一：\nskill, tool, experience, education,\
+            \ language, certification, soft_skill\n\n補充要求：\n- normalized_keywords\
+            \ 建議 4~15 個\n- 每個 keyword 的 synonyms 建議 2~8 個\n- synonyms 需優先使用履歷常見寫法、中英文對照、縮寫與常見別名"
+        - id: 9cbd82c0-cd44-47da-aa89-6ed86351cce0
+          role: user
+          text: 'req_id: {{#1772601368734.req_id#}}
+
+            division: {{#1772601368734.division#}}
+
+            dept: {{#1772601368734.dept#}}
+
+            job_title: {{#1772601368734.job_title#}}
+
+            keywords_raw: {{#1772601368734.keywords_raw#}}
+
+            preclean_keywords: {{#1774858711831.keyword_seed_text#}}'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              dept:
+                type: string
+              division:
+                type: string
+              expanded_keywords:
+                items:
+                  properties:
+                    category:
+                      type: string
+                    keyword:
+                      type: string
+                    synonyms:
+                      items:
+                        type: string
+                      type: array
+                  required:
+                  - keyword
+                  - synonyms
+                  - category
+                  type: object
+                type: array
+              job_title:
+                type: string
+              normalized_keywords:
+                items:
+                  type: string
+                type: array
+              notes:
+                type: string
+              req_id:
+                type: string
+            required:
+            - req_id
+            - job_title
+            - division
+            - dept
+            - normalized_keywords
+            - expanded_keywords
+            - notes
+            type: object
+        structured_output_enabled: true
+        title: LLM提取JD
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1773111125071'
+      position:
+        x: 1115.806874122908
+        y: -151.98874731223123
+      positionAbsolute:
+        x: 1115.806874122908
+        y: -151.98874731223123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import json\nimport hashlib\nfrom datetime import datetime\n\ndef normalize_text(x):\n\
+          \    return (x or \"\").strip()\n\ndef main(\n    req_id: str = \"\",\n\
+          \    division: str = \"\",\n    dept: str = \"\",\n    job_title: str =\
+          \ \"\",\n    keywords_raw: str = \"\",\n    job_key: str = \"\",\n    job_structured:\
+          \ dict = None\n):\n    req_id = normalize_text(req_id)\n    division = normalize_text(division)\n\
+          \    dept = normalize_text(dept)\n    job_title = normalize_text(job_title)\n\
+          \    keywords_raw = normalize_text(keywords_raw)\n    job_key = normalize_text(job_key)\n\
+          \    job_structured = job_structured or {}\n\n    normalized_keywords =\
+          \ job_structured.get(\"normalized_keywords\", [])\n    expanded_keywords\
+          \ = job_structured.get(\"expanded_keywords\", [])\n    notes = job_structured.get(\"\
+          notes\", \"\")\n\n    alias_list = []\n    seen = set()\n\n    def add_alias(value:\
+          \ str):\n        v = normalize_text(value)\n        if not v:\n        \
+          \    return\n        k = v.lower()\n        if k not in seen:\n        \
+          \    seen.add(k)\n            alias_list.append(v)\n\n    for kw in normalized_keywords:\n\
+          \        add_alias(kw)\n\n    for item in expanded_keywords:\n        add_alias(item.get(\"\
+          keyword\", \"\"))\n        for syn in item.get(\"synonyms\", []):\n    \
+          \        add_alias(syn)\n\n    hash_source = {\n        \"req_id\": req_id,\n\
+          \        \"division\": division,\n        \"dept\": dept,\n        \"job_title\"\
+          : job_title,\n        \"keywords_raw\": keywords_raw,\n        \"normalized_keywords\"\
+          : normalized_keywords,\n        \"expanded_keywords\": expanded_keywords\n\
+          \    }\n    hash_text = json.dumps(hash_source, ensure_ascii=False, sort_keys=True)\n\
+          \    jd_hash = hashlib.md5(hash_text.encode(\"utf-8\")).hexdigest()\n  \
+          \  jd_version = \"v2\"\n\n    job_profile_package = {\n        \"metadata\"\
+          : {\n            \"req_id\": req_id,\n            \"job_key\": job_key,\n\
+          \            \"jd_hash\": jd_hash,\n            \"jd_version\": jd_version,\n\
+          \            \"created_at\": datetime.utcnow().isoformat() + \"Z\"\n   \
+          \     },\n        \"job_context\": {\n            \"division\": division,\n\
+          \            \"dept\": dept,\n            \"job_title\": job_title,\n  \
+          \          \"keywords_raw\": keywords_raw\n        },\n        \"normalized_keywords\"\
+          : normalized_keywords,\n        \"expanded_keywords\": expanded_keywords,\n\
+          \        \"keyword_aliases_flat\": alias_list,\n        \"notes\": notes\n\
+          \    }\n\n    return {\n        \"job_key\": job_key,\n        \"jd_hash\"\
+          : jd_hash,\n        \"jd_version\": jd_version,\n        \"normalized_keywords\"\
+          : normalized_keywords,\n        \"expanded_keywords\": expanded_keywords,\n\
+          \        \"keyword_aliases_flat\": alias_list,\n        \"job_profile_package\"\
+          : job_profile_package,\n        \"match_input_package\": {\n           \
+          \ \"job_key\": job_key,\n            \"jd_hash\": jd_hash,\n           \
+          \ \"jd_version\": jd_version,\n            \"job_profile_package\": job_profile_package\n\
+          \        },\n        \"match_input_package_json\": json.dumps({\n      \
+          \      \"job_key\": job_key,\n            \"jd_hash\": jd_hash,\n      \
+          \      \"jd_version\": jd_version,\n            \"job_profile_package\"\
+          : job_profile_package\n        }, ensure_ascii=False)\n    }"
+        code_language: python3
+        outputs:
+          expanded_keywords:
+            children: null
+            type: array[object]
+          jd_hash:
+            children: null
+            type: string
+          jd_version:
+            children: null
+            type: string
+          job_key:
+            children: null
+            type: string
+          job_profile_package:
+            children: null
+            type: object
+          keyword_aliases_flat:
+            children: null
+            type: array[string]
+          match_input_package:
+            children: null
+            type: object
+          match_input_package_json:
+            children: null
+            type: string
+          normalized_keywords:
+            children: null
+            type: array[string]
+        selected: true
+        title: 職缺語意包封裝
+        type: code
+        variables:
+        - value_selector:
+          - '1772601368734'
+          - req_id
+          value_type: string
+          variable: req_id
+        - value_selector:
+          - '1772601368734'
+          - division
+          value_type: string
+          variable: division
+        - value_selector:
+          - '1772601368734'
+          - dept
+          value_type: string
+          variable: dept
+        - value_selector:
+          - '1772601368734'
+          - job_title
+          value_type: string
+          variable: job_title
+        - value_selector:
+          - '1772601368734'
+          - keywords_raw
+          value_type: string
+          variable: keywords_raw
+        - value_selector:
+          - '1774858711831'
+          - job_key
+          value_type: string
+          variable: job_key
+        - value_selector:
+          - '1773111125071'
+          - structured_output
+          value_type: object
+          variable: job_structured
+      height: 51
+      id: '1773623377067'
+      position:
+        x: 1425.7279628520055
+        y: -151.98874731223123
+      positionAbsolute:
+        x: 1425.7279628520055
+        y: -151.98874731223123
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import re\nimport json\n\nTECH_HINTS = [\n    \"python\", \"linux\"\
+          , \"git\", \"pandas\", \"numpy\", \"statsmodels\",\n    \"scikit-learn\"\
+          , \"sklearn\", \"pytorch\", \"matplotlib\", \"plotly\",\n    \"parallel\"\
+          , \"parallelism\", \"multiprocessing\", \"multithreading\"\n]\n\ndef normalize_space(text:\
+          \ str) -> str:\n    text = (text or \"\").strip()\n    text = text.replace(\"\
+          \\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n    text = re.sub(r\"[ \\\
+          t]+\", \" \", text)\n    return text.strip()\n\ndef extract_seed_phrases(text:\
+          \ str):\n    text = normalize_space(text)\n    if not text:\n        return\
+          \ []\n\n    seeds = []\n\n    # 1) 先抓編號段落：1. xxx 2. xxx 3. xxx\n    numbered\
+          \ = re.split(r\"(?:^|\\n|\\s)(?:\\d+[\\.、])\\s*\", text)\n    numbered =\
+          \ [x.strip(\" ;；，,\") for x in numbered if x.strip(\" ;；，,\")]\n    if len(numbered)\
+          \ >= 2:\n        seeds.extend(numbered)\n\n    # 2) 補抓常見技術詞\n    lower_text\
+          \ = text.lower()\n    for hint in TECH_HINTS:\n        if hint in lower_text:\n\
+          \            seeds.append(hint)\n\n    # 3) 若沒有抓到足夠 seed，就保留整段文字給 LLM\n\
+          \    cleaned = []\n    seen = set()\n    for s in seeds:\n        v = s.strip()\n\
+          \        if not v:\n            continue\n        k = v.lower()\n      \
+          \  if k not in seen:\n            seen.add(k)\n            cleaned.append(v)\n\
+          \n    if not cleaned:\n        cleaned = [text]\n\n    return cleaned\n\n\
+          def main(req_id: str = \"\", division: str = \"\", dept: str = \"\", job_title:\
+          \ str = \"\", keywords_raw: str = \"\"):\n    req_id = (req_id or \"\").strip()\n\
+          \    division = (division or \"\").strip()\n    dept = (dept or \"\").strip()\n\
+          \    job_title = (job_title or \"\").strip()\n    keywords_raw = normalize_space(keywords_raw)\n\
+          \n    keyword_seed_list = extract_seed_phrases(keywords_raw)\n\n    return\
+          \ {\n        \"keyword_seed_list\": keyword_seed_list,\n        \"keyword_seed_text\"\
+          : \"\\n\".join(keyword_seed_list),\n        \"job_context_text\": \"\\n\"\
+          .join([\n            f\"req_id: {req_id}\",\n            f\"division: {division}\"\
+          ,\n            f\"dept: {dept}\",\n            f\"job_title: {job_title}\"\
+          ,\n            f\"keywords_raw: {keywords_raw}\"\n        ]),\n        \"\
+          job_key\": f\"{req_id}|{division}|{dept}|{job_title}\"\n    }"
+        code_language: python3
+        outputs:
+          job_context_text:
+            children: null
+            type: string
+          job_key:
+            children: null
+            type: string
+          keyword_seed_list:
+            children: null
+            type: array[string]
+          keyword_seed_text:
+            children: null
+            type: string
+        selected: false
+        title: 關鍵字前清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1772601368734'
+          - req_id
+          value_type: string
+          variable: req_id
+        - value_selector:
+          - '1772601368734'
+          - division
+          value_type: string
+          variable: division
+        - value_selector:
+          - '1772601368734'
+          - dept
+          value_type: string
+          variable: dept
+        - value_selector:
+          - '1772601368734'
+          - job_title
+          value_type: string
+          variable: job_title
+        - value_selector:
+          - '1772601368734'
+          - keywords_raw
+          value_type: string
+          variable: keywords_raw
+      height: 51
+      id: '1774858711831'
+      position:
+        x: 811.2597244233768
+        y: -151.98874731223123
+      positionAbsolute:
+        x: 811.2597244233768
+        y: -151.98874731223123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -760.5890762221311
+      y: 316.33354614697487
+      zoom: 0.7578582832552001
+  rag_pipeline_variables: []

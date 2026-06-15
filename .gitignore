@@ -1,0 +1,8 @@
+**/.env
+__pycache__/
+
+# Python virtualenv
+.venv/
+venv/
+.pio/
+lift/

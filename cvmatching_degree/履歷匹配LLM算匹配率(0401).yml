@@ -1,0 +1,1647 @@
+app:
+  description: 關鍵字匹配+提取候選人資料
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 履歷匹配LLM算匹配率(0401)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/mineru:0.5.0@ca04f2dceb4107e3adf24839756954b7c5bcb7045d035dbab5821595541c093d
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.3.0@99770a45f77910fe0f64c985524f4fe2294fc6ea25cbf1053ba6bddd7604d850
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 50
+        file_size_limit: 150
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1772688944440-source-1772690331994-target
+      selected: false
+      source: '1772688944440'
+      sourceHandle: source
+      target: '1772690331994'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 17748607103210-false-17748607176200-target
+      selected: false
+      source: '17748607103210'
+      sourceHandle: 'false'
+      target: '17748607176200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 17748607103210-true-17748607138410-target
+      selected: false
+      source: '17748607103210'
+      sourceHandle: 'true'
+      target: '17748607138410'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 17748607138410-source-17748607176200-target
+      selected: false
+      source: '17748607138410'
+      sourceHandle: source
+      target: '17748607176200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 17748607053880-source-17748607103210-target
+      selected: false
+      source: '17748607053880'
+      sourceHandle: source
+      target: '17748607103210'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 17748607008040-source-17748607053880-target
+      selected: false
+      source: '17748607008040'
+      sourceHandle: source
+      target: '17748607053880'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 17748607176200-source-1774862032126-target
+      source: '17748607176200'
+      sourceHandle: source
+      target: '1774862032126'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774862032126-source-17748607395180-target
+      source: '1774862032126'
+      sourceHandle: source
+      target: '17748607395180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17748607395180-source-1772688944440-target
+      source: '17748607395180'
+      sourceHandle: source
+      target: '1772688944440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17748607176200-source-17749453668440-target
+      source: '17748607176200'
+      sourceHandle: source
+      target: '17749453668440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17749453668440-source-1774945600205-target
+      source: '17749453668440'
+      sourceHandle: source
+      target: '1774945600205'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1774945600205-source-1772688944440-target
+      source: '1774945600205'
+      sourceHandle: source
+      target: '1772688944440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1772601368734-source-1775012869485-target
+      source: '1772601368734'
+      sourceHandle: source
+      target: '1775012869485'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: document-extractor
+      id: 1775012869485-source-17748607008040-target
+      source: '1775012869485'
+      sourceHandle: source
+      target: '17748607008040'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: true
+        title: pdf_file
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: manual_pdf
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: manual_pdf
+        - default: ''
+          hint: ''
+          label: match_input_package_json
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: match_input_package_json
+      height: 134
+      id: '1772601368734'
+      position:
+        x: 1327.667642792037
+        y: 407.23350160079394
+      positionAbsolute:
+        x: 1327.667642792037
+        y: 407.23350160079394
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef parse_keyword_input(value):\n    if value\
+          \ is None or value == \"\":\n        return []\n\n    if isinstance(value,\
+          \ list):\n        return value\n\n    if isinstance(value, dict):\n    \
+          \    return []\n\n    text = str(value).strip()\n    if not text:\n    \
+          \    return []\n\n    try:\n        loaded = json.loads(text)\n        if\
+          \ isinstance(loaded, list):\n            return loaded\n    except Exception:\n\
+          \        pass\n\n    parts = re.split(r\"\\s*,\\s*\", text)\n    cleaned\
+          \ = []\n    for p in parts:\n        v = p.strip()\n        if len(v) >=\
+          \ 2 and ((v[0] == '\"' and v[-1] == '\"') or (v[0] == \"'\" and v[-1] ==\
+          \ \"'\")):\n            v = v[1:-1].strip()\n        if v:\n           \
+          \ cleaned.append(v)\n\n    return cleaned\n\ndef safe_load_generic(value,\
+          \ default):\n    if value is None or value == \"\":\n        return default\n\
+          \    if isinstance(value, (list, dict)):\n        return value\n    try:\n\
+          \        return json.loads(value)\n    except Exception:\n        return\
+          \ default\n\ndef normalize_keyword_list(items):\n    result = []\n    seen\
+          \ = set()\n    for item in items:\n        v = str(item or \"\").strip()\n\
+          \        if not v:\n            continue\n        key = v.lower()\n    \
+          \    if key not in seen:\n            seen.add(key)\n            result.append(v)\n\
+          \    return result\n\ndef normalize_candidate_profile(profile):\n    if\
+          \ isinstance(profile, str):\n        try:\n            profile = json.loads(profile)\n\
+          \        except Exception:\n            profile = {}\n    elif not isinstance(profile,\
+          \ dict):\n        profile = {}\n\n    def s(v):\n        if v is None:\n\
+          \            return \"\"\n        return str(v).strip()\n\n    education\
+          \ = profile.get(\"education\", [])\n    if not isinstance(education, list):\n\
+          \        education = []\n\n    experience = profile.get(\"experience\",\
+          \ [])\n    if not isinstance(experience, list):\n        experience = []\n\
+          \n    return {\n        \"chinese_name\": s(profile.get(\"chinese_name\"\
+          , \"\")),\n        \"english_name\": s(profile.get(\"english_name\", \"\"\
+          )),\n        \"birth_date\": s(profile.get(\"birth_date\", \"\")),\n   \
+          \     \"height\": s(profile.get(\"height\", \"\")),\n        \"weight\"\
+          : s(profile.get(\"weight\", \"\")),\n        \"gender\": s(profile.get(\"\
+          gender\", \"\")),\n        \"address\": s(profile.get(\"address\", \"\"\
+          )),\n        \"email\": s(profile.get(\"email\", \"\")),\n        \"education\"\
+          : [\n            {\n                \"grade\": s(x.get(\"grade\", \"\")),\n\
+          \                \"school_name\": s(x.get(\"school_name\", \"\")),\n   \
+          \             \"major_subject\": s(x.get(\"major_subject\", \"\")),\n  \
+          \              \"from\": s(x.get(\"from\", \"\")),\n                \"to\"\
+          : s(x.get(\"to\", \"\")),\n                \"is_graduated\": s(x.get(\"\
+          is_graduated\", \"\"))\n            }\n            for x in education if\
+          \ isinstance(x, dict)\n        ],\n        \"experience\": [\n         \
+          \   {\n                \"from\": s(x.get(\"from\", \"\")),\n           \
+          \     \"to\": s(x.get(\"to\", \"\")),\n                \"company_name\"\
+          : s(x.get(\"company_name\", \"\")),\n                \"title\": s(x.get(\"\
+          title\", \"\")),\n                \"leave_reason\": s(x.get(\"leave_reason\"\
+          , \"\"))\n            }\n            for x in experience if isinstance(x,\
+          \ dict)\n        ]\n    }\n\ndef main(\n    req_id: str = \"\",\n    job_key:\
+          \ str = \"\",\n    jd_hash: str = \"\",\n    jd_version: str = \"\",\n \
+          \   normalized_keywords=None,\n    matched_keywords_rule=None,\n    matched_keywords=None,\n\
+          \    semantic_details=None,\n    overall_summary: str = \"\",\n    text_source:\
+          \ str = \"unknown\",\n    input_filename: str = \"\",\n    candidate_profile=None\n\
+          ):\n    normalized_keywords = parse_keyword_input(normalized_keywords)\n\
+          \    matched_keywords_rule = parse_keyword_input(matched_keywords_rule)\n\
+          \    matched_keywords = parse_keyword_input(matched_keywords)\n    semantic_details\
+          \ = safe_load_generic(semantic_details, [])\n\n    normalized_keywords =\
+          \ normalize_keyword_list(normalized_keywords)\n    matched_keywords_rule\
+          \ = normalize_keyword_list(matched_keywords_rule)\n    matched_keywords\
+          \ = normalize_keyword_list(matched_keywords)\n\n    normalized_map = {kw.lower():\
+          \ kw for kw in normalized_keywords}\n\n    final_matched = []\n    seen\
+          \ = set()\n\n    for item in matched_keywords_rule + matched_keywords:\n\
+          \        key = str(item or \"\").strip().lower()\n        if not key:\n\
+          \            continue\n        if key in normalized_map and key not in seen:\n\
+          \            seen.add(key)\n            final_matched.append(normalized_map[key])\n\
+          \n    matched_lower = {x.lower() for x in final_matched}\n    missing_keywords\
+          \ = [\n        kw for kw in normalized_keywords\n        if kw.lower() not\
+          \ in matched_lower\n    ]\n\n    total = len(normalized_keywords)\n    if\
+          \ total <= 0:\n        score_value = 0.0\n    else:\n        score_value\
+          \ = round(len(final_matched) / total * 100, 1)\n\n    if score_value > 100:\n\
+          \        score_value = 100.0\n\n    score = f\"{score_value:.1f}%\"\n\n\
+          \    summary = (overall_summary or \"\").strip()\n    if not summary:\n\
+          \        if score_value >= 80:\n            summary = \"候選人與職缺整體匹配度高，多數核心關鍵字有明確證據支持。\"\
+          \n        elif score_value >= 60:\n            summary = \"候選人具備部分核心能力，整體匹配度中上，仍有部分關鍵字證據不足。\"\
+          \n        elif score_value >= 40:\n            summary = \"候選人命中部分職缺關鍵字，但整體匹配度中等偏低。\"\
+          \n        else:\n            summary = \"候選人與職缺核心關鍵字重疊有限，整體匹配度偏低。\"\n\n\
+          \    debug_info = {\n        \"normalized_keywords\": normalized_keywords,\n\
+          \        \"matched_keywords_rule\": matched_keywords_rule,\n        \"matched_keywords_llm\"\
+          : matched_keywords,\n        \"final_matched\": final_matched,\n       \
+          \ \"total_keywords\": total\n    }\n\n    match_result = {\n        \"req_id\"\
+          : req_id,\n        \"job_key\": job_key,\n        \"jd_hash\": jd_hash,\n\
+          \        \"jd_version\": jd_version,\n        \"filename\": input_filename\
+          \ or \"履歷檔案\",\n        \"score\": score,\n        \"score_value\": score_value,\n\
+          \        \"matched_keyword_count\": len(final_matched),\n        \"matched_keywords\"\
+          : final_matched,\n        \"missing_keywords\": missing_keywords,\n    \
+          \    \"semantic_details\": semantic_details,\n        \"summary\": summary,\n\
+          \        \"text_source\": text_source,\n        \"debug_info\": debug_info\n\
+          \    }\n\n    profile_result = normalize_candidate_profile(candidate_profile)\n\
+          \n    return {\n        \"match_result\": match_result,\n        \"candidate_profile\"\
+          : profile_result\n    }"
+        code_language: python3
+        outputs:
+          candidate_profile:
+            children: null
+            type: object
+          match_result:
+            children: null
+            type: object
+        selected: false
+        title: 匹配算分與結果整形
+        type: code
+        variables:
+        - value_selector:
+          - '1775012869485'
+          - normalized_keywords
+          value_type: array[string]
+          variable: normalized_keywords
+        - value_selector:
+          - '1774862032126'
+          - matched_keywords_rule
+          value_type: string
+          variable: matched_keywords_rule
+        - value_selector:
+          - '17748607395180'
+          - structured_output
+          - matched_keywords
+          value_type: object
+          variable: matched_keywords
+        - value_selector:
+          - '17748607395180'
+          - structured_output
+          - semantic_details
+          value_type: object
+          variable: semantic_details
+        - value_selector:
+          - '17748607395180'
+          - structured_output
+          - overall_summary
+          value_type: object
+          variable: overall_summary
+        - value_selector:
+          - '17748607176200'
+          - text_source
+          value_type: string
+          variable: text_source
+        - value_selector:
+          - '1772601368734'
+          - manual_pdf
+          - name
+          value_type: file
+          variable: input_filename
+        - value_selector:
+          - '1775012869485'
+          - req_id
+          value_type: string
+          variable: req_id
+        - value_selector:
+          - '1775012869485'
+          - job_key
+          value_type: string
+          variable: job_key
+        - value_selector:
+          - '1775012869485'
+          - jd_hash
+          value_type: string
+          variable: jd_hash
+        - value_selector:
+          - '1775012869485'
+          - jd_version
+          value_type: string
+          variable: jd_version
+        - value_selector:
+          - '1774945600205'
+          - candidate_profile
+          value_type: object
+          variable: candidate_profile
+      height: 51
+      id: '1772688944440'
+      position:
+        x: 3856.428501048372
+        y: 709.1405197950515
+      positionAbsolute:
+        x: 3856.428501048372
+        y: 709.1405197950515
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1772688944440'
+          - match_result
+          value_type: object
+          variable: match_result
+        - value_selector:
+          - '1772688944440'
+          - candidate_profile
+          value_type: object
+          variable: candidate_profile
+        selected: false
+        title: 輸出
+        type: end
+      height: 114
+      id: '1772690331994'
+      position:
+        x: 4277.182628567067
+        y: 709.1405197950515
+      positionAbsolute:
+        x: 4277.182628567067
+        y: 709.1405197950515
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_array_file: true
+        iteration_id: '1772688521127'
+        selected: false
+        title: '文件提取器 '
+        type: document-extractor
+        variable_selector:
+        - '1772601368734'
+        - manual_pdf
+      height: 104
+      id: '17748607008040'
+      position:
+        x: 1900.506589765419
+        y: 427.23350160079394
+      positionAbsolute:
+        x: 1900.506589765419
+        y: 427.23350160079394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import re\n\ndef main(text: str = \"\"):\n    raw_text = (text or \"\
+          \").strip()\n\n    if not raw_text:\n        return {\n            \"need_ocr\"\
+          : True,\n            \"raw_text\": \"\",\n            \"text_length\": 0,\n\
+          \            \"ascii_ratio\": 0.0,\n            \"resume_keyword_hits\"\
+          : 0,\n            \"garbled_ratio\": 1.0,\n            \"quality_score\"\
+          : 0.0,\n            \"decision_reason\": \"文件提取器無文字輸出\"\n        }\n\n \
+          \   text_length = len(raw_text)\n\n    visible_chars = sum(1 for c in raw_text\
+          \ if not c.isspace())\n    ascii_chars = sum(1 for c in raw_text if ord(c)\
+          \ < 128 and not c.isspace())\n    ascii_ratio = ascii_chars / visible_chars\
+          \ if visible_chars else 0.0\n\n    resume_keywords = [\n        \"experience\"\
+          , \"work experience\", \"project\", \"projects\", \"skills\", \"education\"\
+          ,\n        \"employment\", \"career\", \"summary\", \"profile\", \"intern\"\
+          , \"engineer\",\n        \"工作經歷\", \"工作經驗\", \"專案\", \"技能\", \"學歷\", \"\
+          自傳\", \"經歷\", \"工程師\", \"實習\"\n    ]\n    lower_text = raw_text.lower()\n\
+          \    resume_keyword_hits = sum(1 for kw in resume_keywords if kw in lower_text)\n\
+          \n    garbled_patterns = [\n        r\"�\",\n        r\"[█▓▌▍▋■□◆◇]{2,}\"\
+          ,\n        r\"[_\\-]{8,}\",\n        r\"[^\\w\\s\\u4e00-\\u9fff.,;:()/%+#@&]{8,}\"\
+          \n    ]\n    garbled_hits = 0\n    for p in garbled_patterns:\n        garbled_hits\
+          \ += len(re.findall(p, raw_text))\n    garbled_ratio = min(1.0, garbled_hits\
+          \ / 10.0)\n\n    quality_score = 0.0\n\n    if text_length >= 500:\n   \
+          \     quality_score += 0.40\n    elif text_length >= 200:\n        quality_score\
+          \ += 0.25\n    elif text_length >= 80:\n        quality_score += 0.10\n\n\
+          \    if resume_keyword_hits >= 4:\n        quality_score += 0.30\n    elif\
+          \ resume_keyword_hits >= 2:\n        quality_score += 0.20\n    elif resume_keyword_hits\
+          \ >= 1:\n        quality_score += 0.10\n\n    if garbled_ratio < 0.1:\n\
+          \        quality_score += 0.20\n    elif garbled_ratio < 0.3:\n        quality_score\
+          \ += 0.10\n\n    if 0.15 <= ascii_ratio <= 0.98:\n        quality_score\
+          \ += 0.10\n\n    quality_score = round(min(quality_score, 1.0), 4)\n\n \
+          \   need_ocr = (\n        text_length < 120 or\n        quality_score <\
+          \ 0.45 or\n        (resume_keyword_hits == 0 and text_length < 300)\n  \
+          \  )\n\n    decision_reason = (\n        (\"需要OCR\" if need_ocr else \"\
+          直接使用文件提取文字\")\n        + f\"；text_length={text_length}\"\n        + f\"\
+          , resume_keyword_hits={resume_keyword_hits}\"\n        + f\", garbled_ratio={garbled_ratio:.2f}\"\
+          \n        + f\", quality_score={quality_score:.2f}\"\n    )\n\n    return\
+          \ {\n        \"need_ocr\": need_ocr,\n        \"raw_text\": raw_text,\n\
+          \        \"text_length\": text_length,\n        \"ascii_ratio\": round(ascii_ratio,\
+          \ 4),\n        \"resume_keyword_hits\": resume_keyword_hits,\n        \"\
+          garbled_ratio\": round(garbled_ratio, 4),\n        \"quality_score\": quality_score,\n\
+          \        \"decision_reason\": decision_reason\n    }"
+        code_language: python3
+        desc: 檢查PDF是否為圖片(是否需要 OCR)
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772688521127'
+        outputs:
+          ascii_ratio:
+            children: null
+            type: number
+          decision_reason:
+            children: null
+            type: string
+          garbled_ratio:
+            children: null
+            type: number
+          need_ocr:
+            children: null
+            type: boolean
+          quality_score:
+            children: null
+            type: number
+          raw_text:
+            children: null
+            type: string
+          resume_keyword_hits:
+            children: null
+            type: number
+          text_length:
+            children: null
+            type: number
+        selected: false
+        title: '文字品質判斷 '
+        type: code
+        variables:
+        - value_selector:
+          - '17748607008040'
+          - text
+          value_type: array[string]
+          variable: text
+      height: 79
+      id: '17748607053880'
+      position:
+        x: 2208.018096450382
+        y: 435.1979061071629
+      positionAbsolute:
+        x: 2208.018096450382
+        y: 435.1979061071629
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 181da0cf-c83e-4818-aee1-ced74d1ae951
+            value: false
+            varType: boolean
+            variable_selector:
+            - '17748607053880'
+            - need_ocr
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772688521127'
+        selected: false
+        title: '條件分支 '
+        type: if-else
+      height: 123
+      id: '17748607103210'
+      position:
+        x: 2524.2351087683064
+        y: 438.9689658658946
+      positionAbsolute:
+        x: 2524.2351087683064
+        y: 438.9689658658946
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1772688521127'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The file to be parsed(support pdf, ppt, pptx, doc, docx, png, jpg,
+              jpeg)
+            ja_JP: 解析するファイル(pdf、ppt、pptx、doc、docx、png、jpg、jpegをサポート)
+            pt_BR: The file to be parsed(support pdf, ppt, pptx, doc, docx, png, jpg,
+              jpeg)
+            zh_Hans: 用于解析的文件(支持 pdf, ppt, pptx, doc, docx, png, jpg, jpeg)
+          label:
+            en_US: file
+            ja_JP: file
+            pt_BR: file
+            zh_Hans: file
+          llm_description: The file to be parsed (support pdf, ppt, pptx, doc, docx,
+            png, jpg, jpeg)
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: auto
+          form: form
+          human_description:
+            en_US: (For local deployment v1 and v2) Parsing method, can be auto, ocr,
+              or txt. Default is auto. If results are not satisfactory, try ocr
+            ja_JP: （ローカルデプロイメントv1とv2用）解析方法は、auto、ocr、またはtxtのいずれかです。デフォルトはautoです。結果が満足できない場合は、ocrを試してください
+            pt_BR: (For local deployment v1 and v2) Parsing method, can be auto, ocr,
+              or txt. Default is auto. If results are not satisfactory, try ocr
+            zh_Hans: （用于本地部署v1和v2版本）解析方法，可以是auto, ocr, 或 txt。默认是auto。如果结果不理想，请尝试ocr
+          label:
+            en_US: parse method
+            ja_JP: 解析方法
+            pt_BR: parse method
+            zh_Hans: 解析方法
+          llm_description: (For local deployment v1 and v2) Parsing method, can be
+            auto, ocr, or txt. Default is auto. If results are not satisfactory, try
+            ocr
+          max: null
+          min: null
+          name: parse_method
+          options:
+          - icon: ''
+            label:
+              en_US: auto
+              ja_JP: auto
+              pt_BR: auto
+              zh_Hans: auto
+            value: auto
+          - icon: ''
+            label:
+              en_US: ocr
+              ja_JP: ocr
+              pt_BR: ocr
+              zh_Hans: ocr
+            value: ocr
+          - icon: ''
+            label:
+              en_US: txt
+              ja_JP: txt
+              pt_BR: txt
+              zh_Hans: txt
+            value: txt
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: (For official API and local deployment v2) Whether to enable formula
+              recognition
+            ja_JP: （公式API用とローカルデプロイメントv2用）数式認識を有効にするかどうか
+            pt_BR: (For official API and local deployment v2) Whether to enable formula
+              recognition
+            zh_Hans: （用于官方API和本地部署v2版本）是否开启公式识别
+          label:
+            en_US: Enable formula recognition
+            ja_JP: 数式認識を有効にする
+            pt_BR: Enable formula recognition
+            zh_Hans: 开启公式识别
+          llm_description: (For official API and local deployment v2) Whether to enable
+            formula recognition
+          max: null
+          min: null
+          name: enable_formula
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: (For official API and local deployment v2) Whether to enable table
+              recognition
+            ja_JP: （公式API用とローカルデプロイメントv2用）表認識を有効にするかどうか
+            pt_BR: (For official API and local deployment v2) Whether to enable table
+              recognition
+            zh_Hans: （用于官方API和本地部署v2版本）是否开启表格识别
+          label:
+            en_US: Enable table recognition
+            ja_JP: 表認識を有効にする
+            pt_BR: Enable table recognition
+            zh_Hans: 开启表格识别
+          llm_description: (For official API and local deployment v2) Whether to enable
+            table recognition
+          max: null
+          min: null
+          name: enable_table
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: auto
+          form: form
+          human_description:
+            en_US: '(For official API and local deployment v2) Specify document language,
+              default ch, can be set to auto(local deployment need to specify the
+              language, default ch), other optional value list see: https://paddlepaddle.github.io/PaddleOCR/latest/version3.x/pipeline_usage/OCR.html#5'
+            ja_JP: （公式API用とローカルデプロイメントv2用）ドキュメント言語を指定します。デフォルトはchで、autoに設定できます。autoの場合（ローカルデプロイメントでは言語を指定する必要があります。デフォルトはchです）、モデルはドキュメント言語を自動的に識別します。他のオプション値リストについては、次を参照してください：https://paddlepaddle.github.io/PaddleOCR/latest/version3.x/pipeline_usage/OCR.html#5
+            pt_BR: '(For official API and local deployment v2) Specify document language,
+              default ch, can be set to auto(local deployment need to specify the
+              language, default ch), other optional value list see: https://paddlepaddle.github.io/PaddleOCR/latest/version3.x/pipeline_usage/OCR.html#5'
+            zh_Hans: （仅限官方api和本地部署v2版本）指定文档语言，默认 ch，可以设置为auto，当为auto时模型会自动识别文档语言（本地部署需要指定明确的语言，默认ch），其他可选值列表详见：https://paddlepaddle.github.io/PaddleOCR/latest/version3.x/pipeline_usage/OCR.html#5
+          label:
+            en_US: Document language
+            ja_JP: ドキュメント言語
+            pt_BR: Document language
+            zh_Hans: 文档语言
+          llm_description: '(For official API and local deployment v2) Specify document
+            language, default ch, can be set to auto(local deployment need to specify
+            the language, default ch), other optional value list see: https://paddlepaddle.github.io/PaddleOCR/latest/version3.x/pipeline_usage/OCR.html#5'
+          max: null
+          min: null
+          name: language
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: false
+          form: form
+          human_description:
+            en_US: (For official API) Whether to enable OCR recognition
+            ja_JP: （公式API用）OCR認識を有効にするかどうか
+            pt_BR: (For official API) Whether to enable OCR recognition
+            zh_Hans: （用于官方API）是否开启OCR识别
+          label:
+            en_US: Enable OCR recognition
+            ja_JP: OCR認識を有効にする
+            pt_BR: Enable OCR recognition
+            zh_Hans: 开启OCR识别
+          llm_description: (For official API) Whether to enable OCR recognition
+          max: null
+          min: null
+          name: enable_ocr
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: '[]'
+          form: form
+          human_description:
+            en_US: '(For official API) Example: ["docx","html"], markdown, json are
+              the default export formats, no need to set, this parameter only supports
+              one or more of docx, html, latex'
+            ja_JP: （公式API用）例：["docx","html"]、markdown、jsonはデフォルトのエクスポート形式であり、設定する必要はありません。このパラメータは、docx、html、latexの3つの形式のいずれかまたは複数のみをサポートします
+            pt_BR: '(For official API) Example: ["docx","html"], markdown, json are
+              the default export formats, no need to set, this parameter only supports
+              one or more of docx, html, latex'
+            zh_Hans: （用于官方API）示例：["docx","html"],markdown、json为默认导出格式，无须设置，该参数仅支持docx、html、latex三种格式中的一个或多个
+          label:
+            en_US: Extra export formats
+            ja_JP: 追加のエクスポート形式
+            pt_BR: Extra export formats
+            zh_Hans: 额外导出格式
+          llm_description: '(For official API) Example: ["docx","html"], markdown,
+            json are the default export formats, no need to set, this parameter only
+            supports one or more of docx, html, latex'
+          max: null
+          min: null
+          name: extra_formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: pipeline
+          form: form
+          human_description:
+            en_US: '(For local deployment v2 or v2.5) Example: pipeline, vlm-transformers,
+              vlm-sglang-engine, vlm-sglang-client, default is pipeline'
+            ja_JP: （ローカルデプロイメント v2/v2.5 用）例：pipeline、vlm-transformers、vlm-sglang-engine、vlm-sglang-client、デフォルトはpipeline
+            pt_BR: '(For local deployment v2 or v2.5) Example: pipeline, vlm-transformers,
+              vlm-sglang-engine, vlm-sglang-client, default is pipeline'
+            zh_Hans: （用于本地部署 v2 或 v2.5 版本）示例：pipeline、vlm-transformers、vlm-sglang-engine、vlm-sglang-client，默认值为pipeline
+          label:
+            en_US: Backend type
+            ja_JP: バックエンドタイプ
+            pt_BR: Backend type
+            zh_Hans: 解析后端
+          llm_description: '(For local deployment v2/v2.5) Example: pipeline, vlm-transformers,
+            vlm-sglang-engine, vlm-sglang-client, default is pipeline'
+          max: null
+          min: null
+          name: backend
+          options:
+          - icon: ''
+            label:
+              en_US: pipeline
+              ja_JP: pipeline
+              pt_BR: pipeline
+              zh_Hans: pipeline
+            value: pipeline
+          - icon: ''
+            label:
+              en_US: vlm-transformers
+              ja_JP: vlm-transformers
+              pt_BR: vlm-transformers
+              zh_Hans: vlm-transformers
+            value: vlm-transformers
+          - icon: ''
+            label:
+              en_US: vlm-sglang-engine (v2.2)
+              ja_JP: vlm-sglang-engine (v2.2)
+              pt_BR: vlm-sglang-engine (v2.2)
+              zh_Hans: vlm-sglang-engine (v2.2)
+            value: vlm-sglang-engine
+          - icon: ''
+            label:
+              en_US: vlm-sglang-client (v2.2)
+              ja_JP: vlm-sglang-client (v2.2)
+              pt_BR: vlm-sglang-client (v2.2)
+              zh_Hans: vlm-sglang-client (v2.2)
+            value: vlm-sglang-client
+          - icon: ''
+            label:
+              en_US: vlm-http-client (v2.5)
+              ja_JP: vlm-http-client (v2.5)
+              pt_BR: vlm-http-client (v2.5)
+              zh_Hans: vlm-http-client (v2.5)
+            value: vlm-http-client
+          - icon: ''
+            label:
+              en_US: vlm-vllm-async-engine (v2.5)
+              ja_JP: vlm-vllm-async-engine (v2.5)
+              pt_BR: vlm-vllm-async-engine (v2.5)
+              zh_Hans: vlm-vllm-async-engine (v2.5)
+            value: vlm-vllm-async-engine
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: ''
+          form: form
+          human_description:
+            en_US: '(For local deployment v2 when backend is vlm-sglang-client or
+              vlm-http-client) Example: http://127.0.0.1:30000, default is empty'
+            ja_JP: （ローカルデプロイメントv2用 解析後端が vlm-sglang-client 或 vlm-http-client の場合）例：http://127.0.0.1:30000、デフォルトは空
+            pt_BR: '(For local deployment v2 when backend is vlm-sglang-client or
+              vlm-http-client) Example: http://127.0.0.1:30000, default is empty'
+            zh_Hans: （用于本地部署v2版本 解析后端为 vlm-sglang-client 或 vlm-http-client 时）示例：http://127.0.0.1:30000，默认值为空
+          label:
+            en_US: server url
+            ja_JP: serverアドレス
+            pt_BR: server url
+            zh_Hans: server地址
+          llm_description: '(For local deployment v2 when backend is vlm-sglang-client
+            or vlm-http-client) Example: http://127.0.0.1:30000, default is empty'
+          max: null
+          min: null
+          name: server_url
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          backend: ''
+          enable_formula: ''
+          enable_ocr: ''
+          enable_table: ''
+          extra_formats: ''
+          file: ''
+          language: ''
+          parse_method: ''
+          server_url: ''
+        plugin_id: langgenius/mineru
+        plugin_unique_identifier: langgenius/mineru:0.5.0@ca04f2dceb4107e3adf24839756954b7c5bcb7045d035dbab5821595541c093d
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=df0fbc93-47d1-4a43-83d3-19ec77aabe5f&filename=2c522876343d80e17c314136e1115d91d7190410ca61c4ab0dd848c07641f108.svg
+        provider_id: langgenius/mineru/mineru
+        provider_name: langgenius/mineru/mineru
+        provider_type: builtin
+        selected: false
+        title: 'Parse File '
+        tool_configurations:
+          backend:
+            type: constant
+            value: vlm-http-client
+          enable_formula:
+            type: constant
+            value: true
+          enable_ocr:
+            type: constant
+            value: false
+          enable_table:
+            type: constant
+            value: true
+          extra_formats:
+            type: mixed
+            value: '[]'
+          language:
+            type: mixed
+            value: auto
+          parse_method:
+            type: constant
+            value: ocr
+          server_url:
+            type: mixed
+            value: http://192.168.1.65:30000
+        tool_description: a tool for parsing text, tables, and images, supporting
+          multiple formats such as pdf, pptx, docx, etc. supporting multiple languages
+          such as English, Chinese, etc.
+        tool_label: Parse File
+        tool_name: parse-file
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1772601368734'
+            - manual_pdf
+        type: tool
+      height: 269
+      id: '17748607138410'
+      position:
+        x: 2923.3750457751776
+        y: 343.1576089546267
+      positionAbsolute:
+        x: 2923.3750457751776
+        y: 343.1576089546267
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import re\n\ndef normalize_text(text: str) -> str:\n    text = text\
+          \ or \"\"\n\n    # 統一換行\n    text = text.replace(\"\\r\\n\", \"\\n\").replace(\"\
+          \\r\", \"\\n\")\n\n    # 移除常見頁碼\n    text = re.sub(r\"\\n?\\s*第?\\s*\\d+\\\
+          s*/\\s*\\d+\\s*頁?\\s*\\n?\", \"\\n\", text)\n    text = re.sub(r\"\\n?\\\
+          s*page\\s+\\d+\\s+of\\s+\\d+\\s*\\n?\", \"\\n\", text, flags=re.I)\n\n \
+          \   # 移除過長分隔符\n    text = re.sub(r\"[_\\-─=]{5,}\", \"\\n\", text)\n\n \
+          \   # 移除明顯 OCR 垃圾符號區段\n    text = re.sub(r\"[█▓▌▍▋■□◆◇]{2,}\", \" \", text)\n\
+          \    text = re.sub(r\"�+\", \" \", text)\n\n    # 合併多餘空白\n    text = re.sub(r\"\
+          [ \\t]+\", \" \", text)\n    text = re.sub(r\"\\n{3,}\", \"\\n\\n\", text)\n\
+          \n    return text.strip()\n\ndef score_text_quality(text: str) -> float:\n\
+          \    text = (text or \"\").strip()\n    if not text:\n        return 0.0\n\
+          \n    score = 0.0\n    length = len(text)\n\n    # 1. 長度分數\n    if length\
+          \ >= 1200:\n        score += 0.40\n    elif length >= 600:\n        score\
+          \ += 0.30\n    elif length >= 250:\n        score += 0.20\n    elif length\
+          \ >= 120:\n        score += 0.10\n\n    # 2. 可讀字元比例\n    visible = sum(1\
+          \ for c in text if not c.isspace())\n    readable = sum(\n        1 for\
+          \ c in text\n        if c.isalnum() or '\\u4e00' <= c <= '\\u9fff' or c\
+          \ in \".,;:()/%#+-&@,\"\n    )\n    readable_ratio = readable / visible\
+          \ if visible else 0.0\n\n    if readable_ratio >= 0.9:\n        score +=\
+          \ 0.30\n    elif readable_ratio >= 0.75:\n        score += 0.20\n    elif\
+          \ readable_ratio >= 0.6:\n        score += 0.10\n\n    # 3. 行數與內容分布\n  \
+          \  lines = [line.strip() for line in text.split(\"\\n\") if line.strip()]\n\
+          \    line_count = len(lines)\n\n    if line_count >= 8:\n        score +=\
+          \ 0.15\n    elif line_count >= 4:\n        score += 0.08\n\n    # 4. 基本文件結構詞（通用，不限部門）\n\
+          \    generic_indicators = [\n        \"experience\", \"education\", \"skills\"\
+          , \"project\", \"summary\", \"profile\",\n        \"工作經歷\", \"工作經驗\", \"\
+          學歷\", \"技能\", \"專案\", \"簡介\", \"個人資料\", \"經歷\"\n    ]\n    lower_text =\
+          \ text.lower()\n    hits = sum(1 for kw in generic_indicators if kw.lower()\
+          \ in lower_text)\n\n    if hits >= 4:\n        score += 0.15\n    elif hits\
+          \ >= 2:\n        score += 0.10\n    elif hits >= 1:\n        score += 0.05\n\
+          \n    return round(min(score, 1.0), 4)\n\ndef main(normal_text: str = \"\
+          \", ocr_text: str = \"\", need_ocr: bool = False):\n    normal_clean = normalize_text(normal_text)\n\
+          \    ocr_clean = normalize_text(ocr_text)\n\n    normal_score = score_text_quality(normal_clean)\n\
+          \    ocr_score = score_text_quality(ocr_clean)\n\n    if not need_ocr:\n\
+          \        final_text = normal_clean if normal_clean else ocr_clean\n    \
+          \    text_source = \"document_extractor\"\n    else:\n        if ocr_score\
+          \ >= normal_score:\n            final_text = ocr_clean if ocr_clean else\
+          \ normal_clean\n            text_source = \"ocr\"\n        else:\n     \
+          \       final_text = normal_clean if normal_clean else ocr_clean\n     \
+          \       text_source = \"document_extractor_fallback\"\n\n    return {\n\
+          \        \"resume_text\": final_text,\n        \"text_source\": text_source,\n\
+          \        \"normalized_length\": len(final_text),\n        \"normal_length\"\
+          : len(normal_clean),\n        \"ocr_length\": len(ocr_clean),\n        \"\
+          normal_quality_score\": normal_score,\n        \"ocr_quality_score\": ocr_score\n\
+          \    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772688521127'
+        outputs:
+          normal_length:
+            children: null
+            type: number
+          normal_quality_score:
+            children: null
+            type: number
+          normalized_length:
+            children: null
+            type: number
+          ocr_length:
+            children: null
+            type: number
+          ocr_quality_score:
+            children: null
+            type: number
+          resume_text:
+            children: null
+            type: string
+          text_source:
+            children: null
+            type: string
+        selected: false
+        title: '履歷文字整合與正規化 '
+        type: code
+        variables:
+        - value_selector:
+          - '17748607053880'
+          - raw_text
+          value_type: string
+          variable: normal_text
+        - value_selector:
+          - '17748607138410'
+          - text
+          value_type: string
+          variable: ocr_text
+        - value_selector:
+          - '17748607053880'
+          - need_ocr
+          value_type: boolean
+          variable: need_ocr
+      height: 51
+      id: '17748607176200'
+      position:
+        x: 2867.681229151919
+        y: 706.1462891336893
+      positionAbsolute:
+        x: 2867.681229151919
+        y: 706.1462891336893
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772688521127'
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: gpt-4o
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: ae07d5c6-8694-4b87-94b3-a6f8527a8823
+          role: system
+          text: '你是一位資深履歷審核與語義匹配專家。
+
+
+            你的任務是根據提供的職缺關鍵字包與履歷內容，判斷候選人是否符合各項職缺關鍵字的要求。
+
+
+            你必須：
+
+            1. 優先根據履歷中的明確證據判斷
+
+            2. 可接受中英文同義詞、縮寫、常見履歷寫法
+
+            3. 不可憑空推測未出現在履歷中的能力
+
+            4. 不要重新生成 JD
+
+            5. 不要輸出與 schema 不符的內容
+
+            6. 用繁體中文輸出 reason
+
+
+            請根據：
+
+            - normalized_keywords
+
+            - expanded_keywords
+
+            - 規則匹配結果
+
+            - 履歷全文
+
+
+            輸出：
+
+            - matched_keywords：最終判定有命中的主關鍵字
+
+            - semantic_details：逐項說明命中證據
+
+            - overall_summary：一句話總結'
+        - id: 4b0cfabb-461e-41c3-adb4-2c683cee2e54
+          role: user
+          text: 'job_title: {{#1775012869485.job_title#}}
+
+            division: {{#1775012869485.division#}}
+
+            dept: {{#1775012869485.dept#}}
+
+
+            normalized_keywords:{{#1775012869485.normalized_keywords#}}
+
+
+            expanded_keywords:{{#1775012869485.expanded_keywords_json#}}
+
+
+            rule_matched_keywords:
+
+            {{#1774862032126.matched_keywords_rule#}}
+
+
+            rule_evidence:
+
+            {{#1774862032126.rule_evidence#}}
+
+
+            resume_text:
+
+            {{#17748607176200.resume_text#}}'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              matched_keywords:
+                items:
+                  type: string
+                type: array
+              overall_summary:
+                type: string
+              semantic_details:
+                items:
+                  properties:
+                    confidence:
+                      type: number
+                    keyword:
+                      type: string
+                    matched_term:
+                      type: string
+                    reason:
+                      type: string
+                  required:
+                  - keyword
+                  - matched_term
+                  - reason
+                  - confidence
+                  type: object
+                type: array
+            required:
+            - overall_summary
+            - matched_keywords
+            - semantic_details
+            type: object
+        structured_output_enabled: true
+        title: 'LLM語義匹配 '
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '17748607395180'
+      position:
+        x: 3481.7266592980136
+        y: 714.3638231748283
+      positionAbsolute:
+        x: 3481.7266592980136
+        y: 714.3638231748283
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: str, arg2: str):\n    return {\n        \"result\"\
+          : arg1 + arg2,\n    }\nimport json\n\ndef safe_load(value, default):\n \
+          \   if value is None or value == \"\":\n        return default\n    if isinstance(value,\
+          \ (list, dict)):\n        return value\n    try:\n        return json.loads(value)\n\
+          \    except Exception:\n        return default\n\ndef main(\n    normalized_keywords=None,\n\
+          \    expanded_keywords=None,\n    keyword_aliases_flat=None,\n    resume_text:\
+          \ str = \"\"\n):\n    normalized_keywords = safe_load(normalized_keywords,\
+          \ [])\n    expanded_keywords = safe_load(expanded_keywords, [])\n    keyword_aliases_flat\
+          \ = safe_load(keyword_aliases_flat, [])\n\n    text_lower = (resume_text\
+          \ or \"\").lower()\n\n    rule_hits = []\n    seen_hits = set()\n\n    for\
+          \ alias in keyword_aliases_flat:\n        a = str(alias or \"\").strip()\n\
+          \        if not a:\n            continue\n        if a.lower() in text_lower\
+          \ and a.lower() not in seen_hits:\n            seen_hits.add(a.lower())\n\
+          \            rule_hits.append(a)\n\n    matched_keywords_rule = []\n   \
+          \ rule_evidence = []\n\n    for item in expanded_keywords:\n        if not\
+          \ isinstance(item, dict):\n            continue\n        keyword = str(item.get(\"\
+          keyword\") or \"\").strip()\n        synonyms = item.get(\"synonyms\") or\
+          \ []\n        all_terms = [keyword] + synonyms\n\n        matched_terms\
+          \ = []\n        for t in all_terms:\n            v = str(t or \"\").strip()\n\
+          \            if v and v.lower() in text_lower:\n                matched_terms.append(v)\n\
+          \n        if matched_terms:\n            matched_keywords_rule.append(keyword)\n\
+          \            rule_evidence.append({\n                \"keyword\": keyword,\n\
+          \                \"matched_terms\": matched_terms\n            })\n\n  \
+          \  total = max(len(normalized_keywords), 1)\n    rule_hit_count = len(matched_keywords_rule)\n\
+          \    rule_match_ratio = round(rule_hit_count / total, 4)\n\n    return {\n\
+          \        \"rule_hits\": rule_hits,\n        \"rule_hit_count\": rule_hit_count,\n\
+          \        \"rule_match_ratio\": rule_match_ratio,\n        \"matched_keywords_rule\"\
+          : matched_keywords_rule,\n        \"rule_evidence\": rule_evidence\n   \
+          \ }"
+        code_language: python3
+        outputs:
+          matched_keywords_rule:
+            children: null
+            type: array[string]
+          rule_evidence:
+            children: null
+            type: array[object]
+          rule_hit_count:
+            children: null
+            type: number
+          rule_hits:
+            children: null
+            type: array[string]
+          rule_match_ratio:
+            children: null
+            type: number
+        selected: false
+        title: 規則匹配
+        type: code
+        variables:
+        - value_selector:
+          - '1775012869485'
+          - normalized_keywords
+          value_type: array[string]
+          variable: normalized_keywords
+        - value_selector:
+          - '1775012869485'
+          - expanded_keywords
+          value_type: array[object]
+          variable: expanded_keywords
+        - value_selector:
+          - '1775012869485'
+          - keyword_aliases_flat
+          value_type: array[string]
+          variable: keyword_aliases_flat
+        - value_selector:
+          - '17748607176200'
+          - resume_text
+          value_type: string
+          variable: resume_text
+      height: 51
+      id: '1774862032126'
+      position:
+        x: 3192.173266057567
+        y: 709.1405197950515
+      positionAbsolute:
+        x: 3192.173266057567
+        y: 709.1405197950515
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772688521127'
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: gpt-4o
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: ae07d5c6-8694-4b87-94b3-a6f8527a8823
+          role: system
+          text: '你是一位專業履歷資料結構化分析助手。
+
+
+            任務：
+
+            請從履歷全文中抽取應徵者基本資料、學歷、工作經歷，並嚴格依照指定 JSON schema 輸出。
+
+
+            規則：
+
+            1. 只能根據履歷中明確出現的內容抽取，不可臆測。
+
+            2. 若欄位解析不到，請填空字串 ""。
+
+            3. education 與 experience 若沒有資料，請回傳空陣列 []。
+
+            4. 日期請盡量統一輸出為 YYYY-MM-DD。
+
+            5. 若只知道年份或年月，無法確定日，請填空字串 ""，不要自行補 01。
+
+            6. height、weight 若無法確認，請填空字串 ""。
+
+            7. gender 僅在履歷明確出現時才填，否則填空字串。
+
+            8. address、email、姓名都只能依履歷原文抽取，不可推論。
+
+            9. is_graduated 只有在履歷明確顯示畢業/肄業/就學中時才判定；無法判定時填空字串 ""。
+
+            10. 不要輸出 schema 以外的欄位。
+
+            11. 請輸出合法 JSON。'
+        - id: 4b0cfabb-461e-41c3-adb4-2c683cee2e54
+          role: user
+          text: 'input_filename: {{#1772601368734.manual_pdf.name#}}
+
+            resume_text:{{#17748607176200.resume_text#}}'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              address:
+                type: string
+              birth_date:
+                type: string
+              chinese_name:
+                type: string
+              education:
+                items:
+                  properties:
+                    from:
+                      type: string
+                    grade:
+                      type: string
+                    is_graduated:
+                      type: string
+                    major_subject:
+                      type: string
+                    school_name:
+                      type: string
+                    to:
+                      type: string
+                  required:
+                  - grade
+                  - school_name
+                  - major_subject
+                  - from
+                  - to
+                  - is_graduated
+                  type: object
+                type: array
+              email:
+                type: string
+              english_name:
+                type: string
+              experience:
+                items:
+                  properties:
+                    company_name:
+                      type: string
+                    from:
+                      type: string
+                    leave_reason:
+                      type: string
+                    title:
+                      type: string
+                    to:
+                      type: string
+                  required:
+                  - from
+                  - to
+                  - company_name
+                  - title
+                  - leave_reason
+                  type: object
+                type: array
+              gender:
+                type: string
+              height:
+                type: string
+              weight:
+                type: string
+            required:
+            - chinese_name
+            - english_name
+            - birth_date
+            - height
+            - weight
+            - gender
+            - address
+            - email
+            - education
+            - experience
+            type: object
+        structured_output_enabled: true
+        title: 應徵者資訊抽取
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '17749453668440'
+      position:
+        x: 3204.4299038513586
+        y: 936.454937908975
+      positionAbsolute:
+        x: 3204.4299038513586
+        y: 936.454937908975
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef as_str(v):\n    if v is None:\n        return \"\
+          \"\n    return str(v).strip()\n\ndef normalize_item(item, keys):\n    item\
+          \ = item if isinstance(item, dict) else {}\n    return {k: as_str(item.get(k,\
+          \ \"\")) for k in keys}\n\ndef main(profile=None):\n    if isinstance(profile,\
+          \ str):\n        try:\n            profile = json.loads(profile)\n     \
+          \   except Exception:\n            profile = {}\n    elif not isinstance(profile,\
+          \ dict):\n        profile = {}\n\n    education = profile.get(\"education\"\
+          , [])\n    if not isinstance(education, list):\n        education = []\n\
+          \n    experience = profile.get(\"experience\", [])\n    if not isinstance(experience,\
+          \ list):\n        experience = []\n\n    result = {\n        \"chinese_name\"\
+          : as_str(profile.get(\"chinese_name\", \"\")),\n        \"english_name\"\
+          : as_str(profile.get(\"english_name\", \"\")),\n        \"birth_date\":\
+          \ as_str(profile.get(\"birth_date\", \"\")),\n        \"height\": as_str(profile.get(\"\
+          height\", \"\")),\n        \"weight\": as_str(profile.get(\"weight\", \"\
+          \")),\n        \"gender\": as_str(profile.get(\"gender\", \"\")),\n    \
+          \    \"address\": as_str(profile.get(\"address\", \"\")),\n        \"email\"\
+          : as_str(profile.get(\"email\", \"\")),\n        \"education\": [\n    \
+          \        normalize_item(x, [\"grade\", \"school_name\", \"major_subject\"\
+          , \"from\", \"to\", \"is_graduated\"])\n            for x in education\n\
+          \        ],\n        \"experience\": [\n            normalize_item(x, [\"\
+          from\", \"to\", \"company_name\", \"title\", \"leave_reason\"])\n      \
+          \      for x in experience\n        ]\n    }\n\n    return {\n        \"\
+          candidate_profile\": result\n    }"
+        code_language: python3
+        outputs:
+          candidate_profile:
+            children: null
+            type: object
+        selected: false
+        title: 應徵者資訊整形
+        type: code
+        variables:
+        - value_selector:
+          - '17749453668440'
+          - structured_output
+          value_type: object
+          variable: profile
+      height: 51
+      id: '1774945600205'
+      position:
+        x: 3506.4299038513586
+        y: 958.4549379089748
+      positionAbsolute:
+        x: 3506.4299038513586
+        y: 958.4549379089748
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef as_dict(v):\n    if isinstance(v, dict):\n     \
+          \   return v\n    if isinstance(v, str) and v.strip():\n        try:\n \
+          \           return json.loads(v)\n        except Exception:\n          \
+          \  return {}\n    return {}\n\ndef main(match_input_package_json: str =\
+          \ \"\"):\n    pkg = as_dict(match_input_package_json)\n\n    job_key = str(pkg.get(\"\
+          job_key\", \"\")).strip()\n    jd_hash = str(pkg.get(\"jd_hash\", \"\")).strip()\n\
+          \    jd_version = str(pkg.get(\"jd_version\", \"\")).strip()\n\n    job_profile_package\
+          \ = pkg.get(\"job_profile_package\", {})\n    if not isinstance(job_profile_package,\
+          \ dict):\n        job_profile_package = {}\n\n    metadata = job_profile_package.get(\"\
+          metadata\", {})\n    job_context = job_profile_package.get(\"job_context\"\
+          , {})\n\n    normalized_keywords = job_profile_package.get(\"normalized_keywords\"\
+          , [])\n    expanded_keywords = job_profile_package.get(\"expanded_keywords\"\
+          , [])\n    expanded_keywords_json = json.dumps(expanded_keywords, ensure_ascii=False)\n\
+          \    keyword_aliases_flat = job_profile_package.get(\"keyword_aliases_flat\"\
+          , [])\n    notes = job_profile_package.get(\"notes\", \"\")\n\n    if not\
+          \ isinstance(normalized_keywords, list):\n        normalized_keywords =\
+          \ []\n    if not isinstance(expanded_keywords, list):\n        expanded_keywords\
+          \ = []\n    if not isinstance(keyword_aliases_flat, list):\n        keyword_aliases_flat\
+          \ = []\n\n    return {\n        \"job_key\": job_key,\n        \"jd_hash\"\
+          : jd_hash,\n        \"jd_version\": jd_version,\n        \"req_id\": str(metadata.get(\"\
+          req_id\", \"\")).strip(),\n        \"division\": str(job_context.get(\"\
+          division\", \"\")).strip(),\n        \"dept\": str(job_context.get(\"dept\"\
+          , \"\")).strip(),\n        \"job_title\": str(job_context.get(\"job_title\"\
+          , \"\")).strip(),\n        \"keywords_raw\": str(job_context.get(\"keywords_raw\"\
+          , \"\")).strip(),\n        \"normalized_keywords\": normalized_keywords,\n\
+          \        \"expanded_keywords\": expanded_keywords,\n        \"expanded_keywords_json\"\
+          : expanded_keywords_json,\n        \"keyword_aliases_flat\": keyword_aliases_flat,\n\
+          \        \"notes\": str(notes).strip(),\n        \"job_profile_package\"\
+          : job_profile_package\n    }"
+        code_language: python3
+        outputs:
+          dept:
+            children: null
+            type: string
+          division:
+            children: null
+            type: string
+          expanded_keywords:
+            children: null
+            type: array[object]
+          expanded_keywords_json:
+            children: null
+            type: string
+          jd_hash:
+            children: null
+            type: string
+          jd_version:
+            children: null
+            type: string
+          job_key:
+            children: null
+            type: string
+          job_profile_package:
+            children: null
+            type: object
+          job_title:
+            children: null
+            type: string
+          keyword_aliases_flat:
+            children: null
+            type: array[string]
+          keywords_raw:
+            children: null
+            type: string
+          normalized_keywords:
+            children: null
+            type: array[string]
+          notes:
+            children: null
+            type: string
+          req_id:
+            children: null
+            type: string
+        selected: false
+        title: 職缺輸入包解析
+        type: code
+        variables:
+        - value_selector:
+          - '1772601368734'
+          - match_input_package_json
+          value_type: string
+          variable: match_input_package_json
+      height: 51
+      id: '1775012869485'
+      position:
+        x: 1601.506589765419
+        y: 428.23350160079394
+      positionAbsolute:
+        x: 1601.506589765419
+        y: 428.23350160079394
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -159.304093956001
+      y: 81.404491252507
+      zoom: 0.3789291416276005
+  rag_pipeline_variables: []
